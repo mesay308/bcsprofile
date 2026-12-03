@@ -347,7 +347,7 @@ export const SLIDES = [
         activities: [
           "Kickoff & finalize governance rules",
           "Map baseline business requirements",
-          "Validate baseline flows (CRP 1)",
+          "Confirm baseline flows (CRP\u00A01)",
         ],
         deliverables: ["Project Charter", "PM Plan & Schedule", "Inception Report"],
       },

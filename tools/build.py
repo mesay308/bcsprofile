@@ -721,7 +721,7 @@ else:
   <link rel="icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=202604">
 </head>
 <body class="antialiased selection:bg-bcs-yellow selection:text-bcs-navy">
 
@@ -937,7 +937,7 @@ else:
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=202604"></script>
 </body>
 </html>'''
     (root / "index.html").write_text(page, encoding="utf-8")

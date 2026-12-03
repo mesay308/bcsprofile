@@ -43,6 +43,7 @@
         s.classList.remove("hidden");
         const wrap = s.parentElement;
         if (wrap && wrap.classList.contains("slide-shell")) {
+          wrap.classList.remove("hidden");
           wrap.style.width = `${Math.round(1280 * scale)}px`;
           wrap.style.height = `${Math.round(720 * scale)}px`;
         }
