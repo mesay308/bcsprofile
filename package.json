@@ -10,7 +10,9 @@
     "build:all": "python tools/build.py && npm run build:deck && npm run build:deck-pdf"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/cli": "^4.0.0",
+    "lucide-static": "^1.87.0",
     "pptxgenjs": "^4.0.1",
     "puppeteer-core": "^25.18.0",
     "tailwindcss": "^4.0.0"

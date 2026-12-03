@@ -5,3 +5,4 @@ __pycache__/
 Thumbs.db
 .vercel/
 dist-print/
+dist-deck-assets/
