@@ -3,10 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build:css": "npx @tailwindcss/cli -i ./assets/css/input.css -o ./assets/css/styles.css --minify"
+    "build:css": "npx @tailwindcss/cli -i ./assets/css/input.css -o ./assets/css/styles.css --minify",
+    "build:pdf": "node tools/export_pdf.mjs",
+    "build:deck": "node tools/deck/build_deck_html.mjs && node tools/deck/build_deck_pptx.mjs && npm run build:css",
+    "build:deck-pdf": "node tools/deck/export_deck_pdf.mjs",
+    "build:all": "python tools/build.py && npm run build:deck && npm run build:deck-pdf"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.0.0",
+    "pptxgenjs": "^4.0.1",
+    "puppeteer-core": "^25.18.0",
     "tailwindcss": "^4.0.0"
   }
 }

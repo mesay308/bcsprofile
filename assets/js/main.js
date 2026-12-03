@@ -53,7 +53,7 @@
   const topMap = {
     s1: 's1', s2: 's1', s3: 's1', s4: 's5',
     s5: 's5', s6: 's6', s7: 's7', s8: 's7',
-    s9: 's9', s10: 's11', s11: 's11', contact: 'contact'
+    s9: 's9', s10: 's9', s11: 's9', downloads: 'downloads', contact: 'contact'
   };
 
   const setActive = (id) => {

@@ -40,6 +40,18 @@ for w in [r"\bgrowing\b", r"\bsmall\b", r"\bSMEs?\b", r"\bversus\b", r"compared 
 ids = set(re.findall(r'id="([^"]+)"', page))
 for a in re.findall(r'href="#([^"]+)"', page):
     if a != "top" and a not in ids: print("BAD ANCHOR", a); miss += 1
+# Verify presentation deck, downloads, and banned words in deck.html
+deck_path = root / "deck.html"
+if not deck_path.exists():
+    print("MISSING: deck.html"); miss += 1
+else:
+    if 'href="deck.html"' not in page: print("MISSING: deck link in index.html"); miss += 1
+    for dl in ["BCS-Company-Profile-Deck.pptx", "BCS-Company-Profile-Deck.pdf", "BCS-Company-Profile.pdf"]:
+        if not (root / dl).exists(): print("MISSING FILE:", dl); miss += 1
+        if dl not in page: print("MISSING DOWNLOAD LINK:", dl); miss += 1
+    dtxt = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", deck_path.read_text(encoding="utf-8"), flags=re.S)))
+    for w in [r"\bgrowing\b", r"\bsmall\b", r"\bSMEs?\b", r"\bversus\b", r"compared with"]:
+        if re.search(w, dtxt, re.I): print("DECK BANNED:", w); miss += 1
 print(f"checked {total} items, {miss} problems")
 sys.exit(1 if miss else 0)
 

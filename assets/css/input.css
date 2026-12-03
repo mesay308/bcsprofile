@@ -1,7 +1,11 @@
 @import "tailwindcss";
 @source "../../tools/build.py";
+@source "../../tools/deck";
 @source "../../index.html";
+@source "../../deck.html";
+@source "../../dist-print";
 @source "../js/main.js";
+@source "../js/deck.js";
 
 @theme {
   --color-bcs-blue: #1D4860;
@@ -70,17 +74,33 @@
   -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
 }
 
+@page {
+  size: A4 portrait;
+  margin: 16mm 13mm 16mm 13mm;
+}
+
+@page :first {
+  margin: 0;
+}
+
 @media print {
   .site-header {
-    position: static !important;
-    transform: none !important;
+    display: none !important;
   }
   .no-print {
     display: none !important;
   }
-  .card, .spec-panel, .phase-card {
+  .card, .spec-row, .phase-card, .avoid-break {
     break-inside: avoid;
+    page-break-inside: avoid;
     box-shadow: none !important;
+  }
+  .spec-panel {
+    box-shadow: none !important;
+  }
+  h2, h3, h4, .keep-with-next, .spec-head {
+    break-after: avoid;
+    page-break-after: avoid;
   }
   * {
     -webkit-print-color-adjust: exact !important;
